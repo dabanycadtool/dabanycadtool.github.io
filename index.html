@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DaB ANY | AutoCAD Drafting Automation</title>
+    <title>DaB ANY CAD Tool | CAD Plugins and Drafting Automation</title>
     <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -11,7 +11,10 @@
 
     <header class="site-header">
         <div class="container header-inner">
-            <img class="logo" src="DaB_ANY_Logo.png" alt="DaB ANY Logo" width="1497" height="605">
+            <div class="brand">
+                <img class="logo" src="assets/dab-any-cad-emblem.png" alt="" width="164" height="164">
+                <span>DaB ANY CAD Tool</span>
+            </div>
             <nav aria-label="Main navigation">
                 <a href="#tools">Tools</a>
                 <a href="#demo">Demo</a>
@@ -23,46 +26,35 @@
     <main id="main" tabindex="-1">
         <section class="hero" aria-labelledby="page-title">
             <div class="container hero-inner">
-                <div class="hero-copy">
-                    <h1 id="page-title">Drafting Automation <span>for AutoCAD</span></h1>
-                    <p>Custom Plugins &amp; Productivity Utilities</p>
-                    <a class="button button-primary" href="#tools">Explore tools <span aria-hidden="true">↓</span></a>
-                </div>
-
-                <div class="drawing" aria-hidden="true">
-                    <div class="drawing-plan">
-                        <div class="dimension dimension-horizontal"></div>
-                        <div class="dimension dimension-vertical"></div>
-                        <div class="plan-outline">
-                            <div class="plan-area"></div>
-                            <div class="plan-partition"></div>
-                            <div class="plan-centerline"></div>
-                            <div class="plan-points"><i></i><i></i><i></i></div>
-                        </div>
-                    </div>
-                    <div class="drawing-axis"></div>
-                    <div class="drawing-legend">
-                        <span class="legend-linear">Linear</span>
-                        <span class="legend-area">Area</span>
-                        <span class="legend-count">Count</span>
-                    </div>
-                </div>
+                <h1 id="page-title">CAD plugins for everyday drafting</h1>
+                <p>DaB ANY CAD Tool develops drafting automation plugins for AutoCAD and Civil 3D, including tools for roadway design and quantity takeoff.</p>
+                <a class="button button-primary" href="#tools">Explore tools <span aria-hidden="true">↓</span></a>
             </div>
         </section>
 
         <section class="container tools" aria-labelledby="tools">
             <h2 class="section-title" id="tools" tabindex="-1">Tools &amp; Utilities</h2>
-            <article class="product" aria-labelledby="takeoff">
-                <div class="product-copy">
+            <div class="product-grid">
+                <article class="product" aria-labelledby="typical-section">
+                    <h3 id="typical-section">Road Section Generator</h3>
+                    <p>Build parametric roadway cross-sections and streetscape assemblies in AutoCAD or Civil 3D. Set component dimensions, preview the section, and place it directly in model space.</p>
+                    <p class="help-status">Help coming soon</p>
+                    <div class="product-demo">
+                        <h4>Demo</h4>
+                        <div class="demo-frame demo-placeholder" id="typical-section-video">Demo video coming soon</div>
+                    </div>
+                </article>
+
+                <article class="product" aria-labelledby="takeoff">
                     <h3 id="takeoff">2D Quantity Takeoff Utility</h3>
-                    <p>An advanced quantity takeoff solution for AutoCAD (compatible with versions 2018 through 2026+) designed to auto-detect drawing layers, instantly sort elements into Linear, Area, and Count categories, and streamline 2D quantity estimation workflows.</p>
-                    <a id="help" class="button button-secondary" href="https://dabanycadtool.github.io/2D-Qty-Takeoff_Help/">View Documentation &amp; Help <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="product-demo">
-                    <h4 id="demo" tabindex="-1">Product demo</h4>
-                    <iframe src="https://www.youtube.com/embed/pntC7WYU0l8" title="2D Quantity Takeoff Utility demo" loading="lazy" allowfullscreen></iframe>
-                </div>
-            </article>
+                    <p>Measure lengths, calculate areas, and count items directly in AutoCAD or Civil 3D. Use layer rules, object selections, or manually entered quantities to build takeoffs.</p>
+                    <a id="help" class="button button-help" href="https://dabanycad.com/2D-Qty-Takeoff_Help/index.html" aria-label="Help for 2D Quantity Takeoff Utility">Help <span aria-hidden="true">↗</span></a>
+                    <div class="product-demo">
+                        <h4 id="demo" tabindex="-1">Demo</h4>
+                        <iframe class="demo-frame" src="https://www.youtube.com/embed/pntC7WYU0l8" title="2D Quantity Takeoff Utility demo" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                </article>
+            </div>
 
             <section class="upcoming" aria-labelledby="upcoming">
                 <h3 id="upcoming">Upcoming Tools &amp; Utilities</h3>
