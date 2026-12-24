@@ -2,7 +2,6 @@
     color-scheme: dark;
     --surface: #10151a;
     --panel: #151e26;
-    --canvas: #0e1a23;
     --line: #2e4351;
     --text: #eef4f7;
     --muted: #adbdc8;
@@ -74,11 +73,24 @@ a:focus-visible, [tabindex="-1"]:focus-visible, iframe:focus {
     padding-block: .65rem;
 }
 
-.logo {
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: .015em;
+    white-space: nowrap;
+}
+
+.brand img {
     display: block;
-    width: 8.5rem;
-    max-width: 100%;
+    width: 2.375rem;
     height: auto;
+}
+
+.brand-cad {
+    color: var(--cyan);
 }
 
 nav {
@@ -104,6 +116,7 @@ nav a:hover, .site-footer a:hover {
 }
 
 .hero {
+    position: relative;
     border-bottom: 1px solid var(--line);
     background-color: #101a22;
     background-image: linear-gradient(90deg, #10171e, #10171e55),
@@ -112,12 +125,23 @@ nav a:hover, .site-footer a:hover {
     background-size: auto, 24px 24px, 24px 24px;
 }
 
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 28%;
+    background: url("assets/roadway-section.png") center right / min(100%, 66rem) auto no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 45%, #000 95%, transparent);
+    opacity: .76;
+    pointer-events: none;
+}
+
 .hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 5.5rem);
+    position: relative;
     padding-block: clamp(3rem, 7vw, 6.25rem);
+}
+
+.hero-copy {
+    max-width: 37rem;
 }
 
 h1, h2, h3, h4, p {
@@ -168,144 +192,6 @@ h1 span {
     background: #1a3540;
 }
 
-.drawing {
-    position: relative;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    min-width: 0;
-    aspect-ratio: 1.5;
-    border: 1px solid #365060;
-    border-radius: .375rem;
-    background-color: var(--canvas);
-    background-image: linear-gradient(#558ca322 1px, transparent 1px),
-        linear-gradient(90deg, #558ca322 1px, transparent 1px);
-    background-size: 18px 18px;
-}
-
-.drawing-plan {
-    position: relative;
-    margin: 12% 15% 10% 17%;
-}
-
-.plan-outline {
-    position: absolute;
-    inset: 0;
-    border: 2px solid var(--cyan);
-    box-shadow: 0 0 0 5px #75def02c, inset 0 0 0 4px #75def032;
-}
-
-.plan-area {
-    position: absolute;
-    inset: 6px auto 6px 6px;
-    width: 43%;
-    border: 1px solid var(--yellow);
-    background: repeating-linear-gradient(135deg, #e9c97832 0 1px, #e9c9780d 1px 7px);
-}
-
-.plan-partition {
-    position: absolute;
-    inset: 6px auto 6px 52%;
-    width: 5%;
-    border-inline: 1px solid var(--cyan);
-    background: #75def026;
-}
-
-.plan-centerline {
-    position: absolute;
-    inset: 50% 5% auto 61%;
-    border-top: 1px dashed var(--cyan);
-}
-
-.plan-points {
-    position: absolute;
-    inset: 16% 9% 16% 66%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-}
-
-.plan-points i {
-    width: 8px;
-    aspect-ratio: 1;
-    border: 1px solid #b6e9f6;
-    border-radius: 50%;
-    background: var(--canvas);
-}
-
-.plan-points i:nth-child(2) {
-    align-self: flex-start;
-}
-
-.dimension {
-    position: absolute;
-    color: #678d9e;
-}
-
-.dimension-horizontal {
-    inset: -20px 0 auto;
-    height: 13px;
-    border-inline: 1px solid;
-    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
-}
-
-.dimension-vertical {
-    inset: 0 auto 0 -20px;
-    width: 13px;
-    border-block: 1px solid;
-    background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-}
-
-.drawing-axis {
-    position: absolute;
-    bottom: 3.5rem;
-    left: 1.125rem;
-    width: 14px;
-    height: 14px;
-    border-left: 1px solid var(--cyan);
-    border-bottom: 1px solid var(--cyan);
-}
-
-.drawing-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .25rem clamp(.875rem, 3vw, 1.75rem);
-    padding: .7rem .5rem;
-    border-top: 1px solid var(--line);
-    background: #101a22;
-    border-radius: 0 0 .375rem .375rem;
-    color: var(--muted);
-    font: .75rem/1.5 var(--mono);
-}
-
-.drawing-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-}
-
-.drawing-legend span::before {
-    content: "";
-    width: .65rem;
-}
-
-.legend-linear::before {
-    border-top: 2px solid var(--cyan);
-}
-
-.legend-area::before {
-    height: .65rem;
-    border: 1px solid var(--yellow);
-    background: #e9c97830;
-}
-
-.legend-count::before {
-    height: .65rem;
-    border: 1px solid #b6e9f6;
-    border-radius: 50%;
-}
-
 .tools {
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
@@ -332,6 +218,10 @@ h1 span {
     border-left: 3px solid var(--cyan);
 }
 
+.product + .product {
+    margin-top: 1rem;
+}
+
 .product h3 {
     max-width: 18ch;
     font-size: clamp(1.625rem, 3.5vw, 2.75rem);
@@ -348,19 +238,48 @@ h1 span {
     margin-top: 1.5rem;
 }
 
+.getting-started {
+    margin-top: 1.125rem;
+    font-size: 1rem;
+}
+
+.product .getting-started + p {
+    margin-top: .25rem;
+}
+
+.getting-started + p code {
+    color: var(--text);
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+}
+
 .product-demo h4 {
     margin-bottom: .55rem;
     color: var(--muted);
     font: .8125rem/1.5 var(--mono);
 }
 
-iframe {
+iframe, .video-placeholder {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--line);
     border-radius: .25rem;
     background: #090e12;
+}
+
+.video-placeholder {
+    display: grid;
+    place-items: center;
+    padding: .75rem;
+    border-style: dashed;
+    background-color: #0e1a23;
+    background-image: linear-gradient(#668fa419 1px, transparent 1px),
+        linear-gradient(90deg, #668fa419 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center;
+    color: var(--muted);
+    text-align: center;
 }
 
 .upcoming {
@@ -398,17 +317,19 @@ iframe {
         width: min(100% - 2rem, 38rem);
     }
 
-    .hero-inner, .product {
+    .hero::before {
+        inset: auto 0 .375rem;
+        height: clamp(5rem, 24vw, 11rem);
+        background-size: min(100%, 35rem) auto;
+        background-position: center;
+        mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    }
+
+    .hero-inner {
+        padding-bottom: clamp(6.25rem, 27vw, 12rem);
+    }
+
+    .product {
         grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 24rem) {
-    .drawing {
-        aspect-ratio: 1.35;
-    }
-
-    .drawing-axis {
-        left: .625rem;
     }
 }
