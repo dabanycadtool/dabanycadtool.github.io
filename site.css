@@ -75,19 +75,10 @@ a:focus-visible, [tabindex="-1"]:focus-visible, iframe:focus {
     padding-block: .65rem;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    color: var(--text);
-    font-size: 1.0625rem;
-    font-weight: 750;
-    white-space: nowrap;
-}
-
 .logo {
     display: block;
-    width: 2.625rem;
+    width: 18rem;
+    max-width: 100%;
     height: auto;
 }
 
@@ -249,14 +240,6 @@ h1 {
     background: #213a48;
 }
 
-.help-status {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--muted);
-    font-size: .9375rem;
-}
-
 .product-demo {
     width: 100%;
     margin-top: 1.25rem;
@@ -315,14 +298,14 @@ h1 {
     }
 
     .hero-inner {
-        padding-block: 3.25rem clamp(10rem, 45vw, 14.5rem);
+        padding-block: 3.25rem clamp(10.5rem, 52vw, 16rem);
     }
 
     .hero::after {
         inset: auto 0 0;
-        height: clamp(10rem, 44vw, 14rem);
+        height: clamp(10rem, 52vw, 16rem);
         background-position: center;
-        background-size: min(100%, 37rem) auto;
+        background-size: contain;
         mask-image: linear-gradient(90deg, transparent, #000 18%, #000 91%, transparent);
     }
 
@@ -332,17 +315,14 @@ h1 {
 
 }
 
-@media (max-width: 25rem) {
+@media (max-width: 38rem) {
     .header-inner {
-        gap: .25rem .5rem;
-    }
-
-    .brand {
-        gap: .4rem;
-        font-size: .9375rem;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: .55rem .15rem;
     }
 
     .logo {
-        width: 2.25rem;
+        width: 17rem;
     }
 }
